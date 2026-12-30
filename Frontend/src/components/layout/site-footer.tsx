@@ -34,6 +34,20 @@ export function SiteFooter() {
             Languages
           </Link>
           <span className="text-zinc-600">·</span>
+          <Link
+            href="/privacy"
+            className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded"
+          >
+            Privacy
+          </Link>
+          <span className="text-zinc-600">·</span>
+          <Link
+            href="/tos"
+            className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded"
+          >
+            Terms
+          </Link>
+          <span className="text-zinc-600">·</span>
           <a
             href="https://github.com/himanshu-gunwant/Paste"
             target="_blank"

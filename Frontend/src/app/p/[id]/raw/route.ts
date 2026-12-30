@@ -46,6 +46,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         "content-type": "text/plain; charset=utf-8",
         "cache-control": "no-cache, no-store, must-revalidate",
         "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
       },
     });
   } catch (err: unknown) {

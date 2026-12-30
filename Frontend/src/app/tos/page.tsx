@@ -3,8 +3,11 @@ import Link from "next/link";
 import { FileText, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Paste",
+  title: "Terms of Service",
   description: "Terms of Service and Acceptable Use Policy for paste.himanshugunwant.com.",
+  alternates: {
+    canonical: "/tos",
+  },
 };
 
 export default function TermsOfServicePage() {

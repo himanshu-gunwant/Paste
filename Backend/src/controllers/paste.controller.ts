@@ -76,6 +76,12 @@ export const create: RequestHandler = async (req, res) => {
   });
 };
 
+export const getMeta: RequestHandler = async (req, res) => {
+  const meta = await pasteService.getPublicPasteMeta(req.params['id'] as string);
+  res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  res.status(200).json({ meta });
+};
+
 export const getView: RequestHandler = async (req, res) => {
   const result = await pasteService.getPasteForView(req.params['id'] as string, req.auth, {
     shareToken: shareToken(req),

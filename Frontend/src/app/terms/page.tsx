@@ -1,1 +1,5 @@
-export { default, metadata } from "../tos/page";
+import { permanentRedirect } from "next/navigation";
+
+export default function TermsRedirect() {
+  permanentRedirect("/tos");
+}

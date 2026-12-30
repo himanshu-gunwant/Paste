@@ -81,6 +81,37 @@ export const pasteRepository = {
   },
 
   /**
+   * Read-only public metadata lookup for SEO / Open Graph previews.
+   * Strictly PUBLIC, live, non-password-protected, non-burn-after-read, and
+   * active-or-anonymous author — never returns content or mutates view state.
+   */
+  findPublicMetaByIdOrSlug(idOrSlug: string) {
+    return prisma.paste.findFirst({
+      where: {
+        AND: [
+          { OR: [{ id: idOrSlug }, { customSlug: idOrSlug }] },
+          livePasteWhere(),
+          { visibility: 'PUBLIC' },
+          { passwordHash: null },
+          { burnAfterRead: false },
+          { OR: [{ authorId: null }, { author: { status: 'ACTIVE', deletedAt: null } }] },
+        ],
+      },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        language: true,
+        detectedLanguage: true,
+        contentSize: true,
+        createdAt: true,
+        updatedAt: true,
+        author: { select: { username: true } },
+      },
+    });
+  },
+
+  /**
    * Burn-after-read atomic consumption (docs/ARCHITECTURE.md §9): ONE
    * transaction — the guarded UPDATE (row lock + `burned_at IS NULL` claim
    * guard) followed by content nulling. Exactly one concurrent consumer

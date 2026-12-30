@@ -1,17 +1,17 @@
-"use client";
-
 import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { PasteFeed } from "@/components/discovery/paste-feed";
+import type { Metadata } from "next";
 import { Loader2 } from "lucide-react";
+import { SearchClient } from "./search-client";
 
-function SearchContent() {
-  const searchParams = useSearchParams();
-  const query = searchParams.get("q") || "";
-  const lang = searchParams.get("language") || undefined;
-
-  return <PasteFeed initialQuery={query} initialLanguage={lang} />;
-}
+export const metadata: Metadata = {
+  title: "Search",
+  description:
+    "Search across public paste titles, syntax grammars, and snippet content.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function SearchPage() {
   return (
@@ -33,7 +33,7 @@ export default function SearchPage() {
           </div>
         }
       >
-        <SearchContent />
+        <SearchClient />
       </Suspense>
     </div>
   );

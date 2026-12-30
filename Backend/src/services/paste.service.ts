@@ -196,6 +196,39 @@ export interface PasteViewResult {
  * The single authorized read path (§9). Order matters: SQL live filter →
  * policy decision → password gate → burn claim / max_views guard → view count.
  */
+export interface PublicPasteMeta {
+  id: string;
+  title: string | null;
+  description: string | null;
+  language: string | null;
+  detectedLanguage: string | null;
+  contentSize: number;
+  authorUsername: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/**
+ * Non-consuming public metadata lookup for SSR Open Graph / SEO tags.
+ * Returns uniform 404 for private, unlisted, password-protected, burn-after-read,
+ * expired, or deleted pastes.
+ */
+export async function getPublicPasteMeta(idOrSlug: string): Promise<PublicPasteMeta> {
+  const paste = await pasteRepository.findPublicMetaByIdOrSlug(idOrSlug);
+  if (!paste) throw AppError.notFound();
+  return {
+    id: paste.id,
+    title: paste.title,
+    description: paste.description,
+    language: paste.language,
+    detectedLanguage: paste.detectedLanguage,
+    contentSize: paste.contentSize,
+    authorUsername: paste.author?.username ?? null,
+    createdAt: paste.createdAt,
+    updatedAt: paste.updatedAt,
+  };
+}
+
 export async function getPasteForView(
   idOrSlug: string,
   auth: AuthContext,

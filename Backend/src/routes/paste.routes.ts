@@ -54,6 +54,7 @@ pastesRouter.post(
   pasteController.create,
 );
 
+pastesRouter.get('/:id/meta', readLimiter, validateParams(idOrSlugParamsSchema), pasteController.getMeta);
 pastesRouter.get('/:id', readLimiter, validateParams(idOrSlugParamsSchema), pasteController.getView);
 pastesRouter.get('/:id/raw', rawLimiter, validateParams(idOrSlugParamsSchema), pasteController.getRaw);
 pastesRouter.get('/:id/download', rawLimiter, validateParams(idOrSlugParamsSchema), pasteController.getDownload);

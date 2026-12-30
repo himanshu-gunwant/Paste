@@ -3,8 +3,11 @@ import Link from "next/link";
 import { Shield, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Paste",
+  title: "Privacy Policy",
   description: "Privacy policy and Google user data disclosures for paste.himanshugunwant.com.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

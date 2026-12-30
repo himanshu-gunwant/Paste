@@ -113,6 +113,7 @@ services:
     environment:
       NODE_ENV: production
       BACKEND_URL: http://api:3000
+      NEXT_PUBLIC_SITE_URL: ${FRONTEND_ORIGIN:-https://paste.himanshugunwant.com}
     ports:
       - "3001:3001"
     networks:

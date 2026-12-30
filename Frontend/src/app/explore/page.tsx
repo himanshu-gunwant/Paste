@@ -4,6 +4,14 @@ import { PasteFeed } from "@/components/discovery/paste-feed";
 export const metadata: Metadata = {
   title: "Explore",
   description: "Browse trending, popular, and recent public pastes from developers.",
+  alternates: {
+    canonical: "/explore",
+  },
+  openGraph: {
+    title: "Explore Public Pastes — paste.himanshugunwant.com",
+    description: "Browse trending, popular, and recent public pastes from developers.",
+    url: "/explore",
+  },
 };
 
 export default function ExplorePage() {
