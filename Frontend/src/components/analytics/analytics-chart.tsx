@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -17,12 +17,14 @@ interface AnalyticsChartProps {
   height?: number;
 }
 
-export function AnalyticsChart({ data, height = 300 }: AnalyticsChartProps) {
-  const [isMounted, setIsMounted] = useState(false);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+export function AnalyticsChart({ data, height = 300 }: AnalyticsChartProps) {
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   if (!isMounted) {
     return (

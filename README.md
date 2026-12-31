@@ -3,13 +3,13 @@
 [![CI](https://github.com/himanshu-gunwant/Paste/actions/workflows/ci.yml/badge.svg)](https://github.com/himanshu-gunwant/Paste/actions/workflows/ci.yml)
 [![Node Version](https://img.shields.io/badge/node-%3E%3D22.0.0-brightgreen.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-15.1-black.svg)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 [![Express](https://img.shields.io/badge/Express-5.1-lightgrey.svg)](https://expressjs.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue.svg)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Redis-7-red.svg)](https://redis.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A modern, production-grade, open-source pastebin platform built with **TypeScript strict mode**, featuring a high-performance **Express 5 modular monolith backend** and a reactive **Next.js 15 (App Router) frontend**.
+A modern, production-grade, open-source pastebin platform built with **TypeScript strict mode**, featuring a high-performance **Express 5 modular monolith backend** and a reactive **Next.js 16 (App Router) frontend**.
 
 Designed for privacy, speed, and reliability, Paste provides instant code sharing, client-side token vaulting, Argon2id password protection, burn-after-reading with atomic consumption guarantees, snapshot revision histories with visual diffing, a developer API with daily quotas and idempotency keys, and moderation tools.
 
@@ -74,9 +74,9 @@ Public paste services frequently suffer from slow load times, invasive tracking,
 | :---: | :---: |
 | ![Home Editor](docs/screenshots/home-editor.png) | ![Paste Viewer](docs/screenshots/paste-viewer.png) |
 
-| Admin Moderation Dashboard |
+| Explore Public Pastes |
 | :---: |
-| ![Admin Dashboard](docs/screenshots/admin-dashboard.png) |
+| ![Explore Public Pastes](docs/screenshots/explore.png) |
 
 ---
 
@@ -93,7 +93,7 @@ Public paste services frequently suffer from slow load times, invasive tracking,
 * **API Documentation:** OpenAPI 3.1, Swagger UI (`/api/docs`)
 
 ### Frontend
-* **Framework:** Next.js 15.1 (App Router, Turbopack, Standalone output)
+* **Framework:** Next.js 16 (App Router, Turbopack, Standalone output)
 * **UI Library:** React 19, Radix UI primitives, Lucide React icons
 * **Code Editor:** CodeMirror 6 (`@codemirror/view`, `@codemirror/state`, `@codemirror/merge`)
 * **Styling:** Tailwind CSS 3.4
@@ -108,7 +108,7 @@ Public paste services frequently suffer from slow load times, invasive tracking,
 flowchart TD
     Client["Browser / Developer Client"]
     Nginx["Reverse Proxy (Nginx / Docker)"]
-    NextJS["Next.js 15 Frontend (:3001)"]
+    NextJS["Next.js 16 Frontend (:3001)"]
     API["Express 5 API Server (:3000)"]
     Worker["BullMQ Worker Process"]
     Postgres[("PostgreSQL 16\n(Source of Truth)")]

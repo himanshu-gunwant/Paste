@@ -18,10 +18,12 @@ export function SearchBar({
   className = "",
 }: SearchBarProps) {
   const [internalValue, setInternalValue] = useState(value);
+  const [prevValue, setPrevValue] = useState(value);
 
-  useEffect(() => {
+  if (value !== prevValue) {
+    setPrevValue(value);
     setInternalValue(value);
-  }, [value]);
+  }
 
   useEffect(() => {
     const handler = setTimeout(() => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CodeEditor } from "./code-editor";
 import { EditorToolbar } from "./editor-toolbar";
@@ -52,16 +52,17 @@ export function PasteCreator() {
   const [createdPasteId, setCreatedPasteId] = useState<string | null>(null);
   const [copiedToken, setCopiedToken] = useState(false);
 
-  // Run lightweight language heuristic on typing
-  useEffect(() => {
-    if (!hasManuallySetLanguage && content.length > 5) {
-      const detected = detectLanguage(content);
+  // Run lightweight language heuristic when content changes
+  const handleContentChange = (newContent: string) => {
+    setContent(newContent);
+    if (!hasManuallySetLanguage && newContent.length > 5) {
+      const detected = detectLanguage(newContent);
       if (detected) {
         setDetectedLanguage(detected);
         setLanguage(detected);
       }
     }
-  }, [content, hasManuallySetLanguage]);
+  };
 
   const handleLanguageChange = (newLang: string) => {
     setLanguage(newLang);
@@ -169,7 +170,7 @@ export function PasteCreator() {
         ) : (
           <CodeEditor
             value={content}
-            onChange={setContent}
+            onChange={handleContentChange}
             language={language}
             onSubmit={handleSubmit}
             className="h-full"

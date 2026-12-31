@@ -82,7 +82,7 @@ jobs:
         run: npm run build
 
   frontend:
-    name: Frontend (Next.js 15 + React 19)
+    name: Frontend (Next.js 16 + React 19)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -92,10 +92,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: Frontend/package-lock.json
 
